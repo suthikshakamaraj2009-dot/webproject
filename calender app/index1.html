@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📅 Daily Activity Calendar</title>
+<style>
+    /* Background and body style */
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #1187cb 0%, #6d92d1 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+        padding: 40px 20px;
+        color: #fff;
+    }
+
+    h1 {
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    }
+
+    /* Glassy card */
+    .card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        width: 100%;
+        max-width: 400px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    label {
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    input[type="date"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+    }
+
+    textarea {
+        width: 100%;
+        height: 150px;
+        padding: 15px;
+        border-radius: 10px;
+        border: none;
+        font-size: 16px;
+        resize: none;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 15px;
+        width: 100%;
+    }
+
+    button {
+        flex: 1;
+        padding: 12px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    #saveBtn {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    #saveBtn:hover {
+        background-color: #45a049;
+    }
+
+    #clearBtn {
+        background-color: #f44336;
+        color: white;
+    }
+
+    #clearBtn:hover {
+        background-color: #da190b;
+    }
+</style>
+</head>
+<body>
+<h1>Daily Activity Calendar</h1>
+
+<div class="card">
+    <label for="calendar">Select a date:</label>
+    <input type="date" id="calendar">
+
+    <textarea id="activity" placeholder="Write your activities here..."></textarea>
+
+    <div class="buttons">
+        <button id="saveBtn">Save</button>
+        <button id="clearBtn">Clear</button>
+    </div>
+</div>
+
+<script>
+    const calendar = document.getElementById('calendar');
+    const activity = document.getElementById('activity');
+    const saveBtn = document.getElementById('saveBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    // Load activity for selected date
+    function loadActivity() {
+        const selectedDate = calendar.value;
+        if (!selectedDate) return;
+        const savedActivity = localStorage.getItem(selectedDate);
+        activity.value = savedActivity ? savedActivity : '';
+    }
+
+    calendar.addEventListener('change', loadActivity);
+
+    // Save activity
+    saveBtn.addEventListener('click', () => {
+        const selectedDate = calendar.value;
+        if (!selectedDate) {
+            alert('Please select a date first.');
+            return;
+        }
+        localStorage.setItem(selectedDate, activity.value);
+        alert('Activity saved!');
+    });
+
+    // Clear activity
+    clearBtn.addEventListener('click', () => {
+        const selectedDate = calendar.value;
+        if (!selectedDate) {
+            alert('Please select a date first.');
+            return;
+        }
+        if(confirm('Are you sure you want to clear activity for this date?')){
+            localStorage.removeItem(selectedDate);
+            activity.value = '';
+        }
+    });
+
+    // Set today as default
+    const today = new Date().toISOString().split('T')[0];
+    calendar.value = today;
+    loadActivity();
+</script>
+</body>
+</html>
